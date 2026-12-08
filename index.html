@@ -1,4 +1,4 @@
-<!doctype html>
+!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -6,88 +6,91 @@
 <style>
 :root{--bg:#090d18;--panel:#121a2b;--panel2:#1a2640;--line:#2b3a5b;--txt:#f4f7ff;--muted:#a9b6d0;--a:#7c5cff;--b:#00d4ff;--danger:#ff647c}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0,#1b2450 0,transparent 35%),var(--bg);color:var(--txt);font:16px system-ui,Arial}
-header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:#090d18dd;position:sticky;top:0}
+header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);background:#090d18ee;position:sticky;top:0;z-index:5}
 .logo{font-weight:900;font-size:24px;letter-spacing:.5px}.logo span{color:var(--b)}
 main{max-width:1100px;margin:28px auto;padding:0 16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 12px 35px #0003}
-h1,h2,h3{margin-top:0}h1{font-size:clamp(28px,5vw,44px)}p,.muted{color:var(--muted)}input,button,select,textarea{font:inherit;border-radius:11px;padding:12px;border:1px solid var(--line)}input,select,textarea{width:100%;background:#0b1222;color:var(--txt);margin:6px 0 12px}button{background:linear-gradient(110deg,var(--a),#4a83ff);color:white;border:0;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}button.secondary{background:var(--panel2);border:1px solid var(--line)}button.danger{background:#8f2940}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}.hidden{display:none!important}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{flex:1}.avatar{width:78px;height:78px;border-radius:50%;object-fit:cover;background:var(--panel2);border:2px solid var(--b)}.userline{display:flex;gap:12px;align-items:center}.msg{background:var(--panel2);padding:10px 13px;border-radius:12px;margin:8px 0;overflow-wrap:anywhere}.msg small{color:var(--muted)}#messages{max-height:360px;overflow:auto}.game{display:inline-block;padding:12px 16px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:white;text-decoration:none;margin:5px}.status{padding:10px;border-radius:10px;background:#17243a;color:#bfeeff;margin:10px 0}.err{color:#ff9bab}.ok{color:#8df0bb}footer{text-align:center;color:var(--muted);padding:30px}
+h1,h2,h3{margin-top:0}h1{font-size:clamp(28px,5vw,44px)}p,.muted{color:var(--muted)}
+input,button,select,textarea{font:inherit;border-radius:11px;padding:12px;border:1px solid var(--line)}
+input,select,textarea{width:100%;background:#0b1222;color:var(--txt);margin:6px 0 12px}
+button{background:linear-gradient(110deg,var(--a),#4a83ff);color:white;border:0;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
+button.secondary{background:var(--panel2);border:1px solid var(--line)}button.danger{background:#8f2940}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}.hidden{display:none!important}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{flex:1}.avatar{width:78px;height:78px;border-radius:50%;object-fit:cover;background:var(--panel2);border:2px solid var(--b)}
+.userline{display:flex;gap:12px;align-items:center}.msg,.post{background:var(--panel2);padding:12px 14px;border-radius:12px;margin:10px 0;overflow-wrap:anywhere}
+#messages{max-height:360px;overflow:auto}.game{display:inline-block;padding:12px 16px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:white;text-decoration:none;margin:5px}
+.status{padding:10px;border-radius:10px;background:#17243a;color:#bfeeff;margin:10px 0}.err{color:#ff9bab}.ok{color:#8df0bb}
+footer{text-align:center;color:var(--muted);padding:30px}video{display:block;width:100%;max-height:520px;background:#000;border-radius:12px;margin-top:10px}
+.post-head{display:flex;align-items:center;gap:10px}.post-head .avatar{width:42px;height:42px}.post small{color:var(--muted)}
+.progress{height:9px;background:#263653;border-radius:20px;overflow:hidden}.progress div{height:100%;width:0;background:var(--b)}
+@media(max-width:600px){header{padding:12px}.logo{font-size:19px}.panel{padding:15px}main{padding:0 10px}}
 </style>
 </head>
 <body>
 <header><div class="logo">MATI <span>GAMES</span></div><div id="headerUser" class="muted">Entre para jogar com a comunidade</div></header>
 <main>
 <section id="authPanel" class="panel">
-<h1>Entre no <span style="color:var(--b)">Mati Games</span></h1>
-<p>Entre ou crie sua conta para conversar com a comunidade.</p>
+<h1>Entre no <span style="color:var(--b)">Mati Games</span></h1><p>Entre ou crie sua conta para conversar com a comunidade.</p>
 <div class="tabs"><button id="showLogin">Entrar</button><button class="secondary" id="showSignup">Inscreva-se</button></div>
-<div id="emailBox">
 <label>E-mail</label><input id="email" type="email" placeholder="seuemail@exemplo.com" autocomplete="email">
 <label>Senha</label><input id="password" type="password" placeholder="Mínimo de 6 caracteres" autocomplete="current-password">
-<input id="newName" class="hidden" placeholder="Seu nome de usuário">
+<input id="newName" class="hidden" placeholder="Seu nome de usuário" maxlength="24">
 <div class="row"><button id="emailAction">Entrar</button><button id="resetPass" class="secondary">Esqueci a senha</button></div>
-</div>
-<div class="panel" style="background:#0d1526">
-<h3>Entrar com telefone</h3><label>Número com código do país</label><input id="phone" placeholder="+5511999999999" type="tel">
-<div id="recaptcha-container"></div><button id="sendSms">Enviar código por SMS</button>
-<div id="smsBox" class="hidden"><input id="smsCode" placeholder="Código recebido por SMS"><button id="verifySms">Confirmar código</button></div>
-</div>
+<div class="panel" style="background:#0d1526"><h3>Entrar com telefone</h3><label>Número com código do país</label><input id="phone" placeholder="+5511999999999" type="tel"><div id="recaptcha-container"></div><button id="sendSms">Enviar código por SMS</button>
+<div id="smsBox" class="hidden"><input id="smsCode" placeholder="Código recebido por SMS"><button id="verifySms">Confirmar código</button></div></div>
 <div id="authStatus" class="status" aria-live="polite">Escolha uma forma de entrar.</div>
 </section>
-
 <section id="appPanel" class="hidden">
-<div class="panel">
-<div class="row"><div><h1>Bem-vindo ao Mati Games!</h1><p>Seu espaço para jogar e conversar.</p></div><div style="text-align:right"><button class="secondary" id="logout">Sair</button></div></div>
-<div class="userline"><img id="avatarPreview" class="avatar" alt="Foto de perfil"><div><strong id="displayUser">Jogador</strong><div class="muted" id="emailUser"></div></div></div>
-</div>
+<div class="panel"><div class="row"><div><h1>Bem-vindo ao Mati Games!</h1><p>Seu espaço para jogar e conversar.</p></div><div style="text-align:right"><button class="secondary" id="logout">Sair</button></div></div>
+<div class="userline"><img id="avatarPreview" class="avatar" alt="Foto de perfil"><div><strong id="displayUser">Jogador</strong><div class="muted" id="emailUser"></div></div></div></div>
 <div class="panel"><h2>Meu perfil</h2><div class="row"><div><label>Nome de usuário</label><input id="profileName" maxlength="24" placeholder="Seu nome"></div><div><label>Jogo favorito</label><select id="favorite"><option>Roblox</option><option>Free Fire</option><option>Fortnite</option><option>Minecraft</option><option>Outro</option></select></div></div>
-<label>Foto de perfil (imagem pequena)</label><input type="file" id="photo" accept="image/*"><button id="saveProfile">Salvar perfil</button><div class="muted">A foto é reduzida e guardada no Firestore; não usa Firebase Storage.</div>
-</div>
-<div class="panel"><h2>Jogos</h2>
-<a class="game" href="https://www.roblox.com/" target="_blank" rel="noopener">Roblox ↗</a><a class="game" href="https://ff.garena.com/" target="_blank" rel="noopener">Free Fire ↗</a><a class="game" href="https://www.fortnite.com/" target="_blank" rel="noopener">Fortnite ↗</a><a class="game" href="https://www.minecraft.net/" target="_blank" rel="noopener">Minecraft ↗</a>
-</div>
+<label>Foto de perfil</label><input type="file" id="photo" accept="image/*"><button id="saveProfile">Salvar perfil</button><div class="muted">A foto é reduzida e guardada no Firestore.</div></div>
+<div class="panel"><h2>Jogos</h2><a class="game" href="https://www.roblox.com/" target="_blank" rel="noopener">Roblox ↗</a><a class="game" href="https://ff.garena.com/" target="_blank" rel="noopener">Free Fire ↗</a><a class="game" href="https://www.fortnite.com/" target="_blank" rel="noopener">Fortnite ↗</a><a class="game" href="https://www.minecraft.net/" target="_blank" rel="noopener">Minecraft ↗</a></div>
+<div class="panel"><h2>Feed de vídeos</h2><p>Publique vídeos curtos para a comunidade assistir. Limite atual: 50 MB por vídeo.</p>
+<label>Legenda do vídeo</label><textarea id="videoCaption" rows="2" maxlength="300" placeholder="Conte o que está acontecendo no vídeo..."></textarea>
+<label>Escolha um vídeo</label><input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime">
+<button id="publishVideo">Publicar vídeo</button><div class="progress hidden" id="uploadProgress"><div id="uploadBar"></div></div><div id="feedStatus" class="status">Os vídeos publicados aparecerão no feed.</div>
+<div id="feed"><p class="muted">Carregando vídeos...</p></div></div>
 <div class="panel"><h2>Chat da comunidade</h2><div id="messages"><p class="muted">As mensagens aparecerão aqui.</p></div><div class="row"><input id="chatText" maxlength="500" placeholder="Escreva uma mensagem..."><button id="sendMessage">Enviar</button></div></div>
 <div class="panel"><h2>Comunidade</h2><div id="people" class="muted">Carregando jogadores...</div></div>
-<div class="panel"><h2>Ligações</h2><p>Os botões abaixo são apenas uma demonstração. Chamadas reais de voz e vídeo ainda precisam de integração com um serviço de chamadas.</p><button class="secondary" id="voiceCall">Ligação de voz</button><button class="secondary" id="videoCall">Ligação de vídeo</button></div>
-<div class="panel hidden" id="adminPanel"><h2>Área do administrador</h2><p>Conta principal reconhecida: matizinhogames@gmail.com</p><p>Moderação de mensagens e usuários deve ser feita com as regras de segurança publicadas no Firebase.</p></div>
+<div class="panel"><h2>Ligações</h2><p>Chamadas reais de voz e vídeo ainda precisam de integração com um serviço de chamadas.</p><button class="secondary" id="voiceCall">Ligação de voz</button><button class="secondary" id="videoCall">Ligação de vídeo</button></div>
+<div class="panel hidden" id="adminPanel"><h2>Área do administrador</h2><p>Conta principal reconhecida: matizinhogames@gmail.com</p><p>Este painel inicial identifica o administrador. Ferramentas de moderação serão adicionadas com regras seguras.</p></div>
 <div id="appStatus" class="status" aria-live="polite"></div>
 </section>
 </main><footer>Mati Games • Comunidade gamer</footer>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp, getDocs } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyCtGaMN8e7JCq_GaguIxR3UH_TXZW1wG6s",
-  authDomain: "mati-games-fb0c3.firebaseapp.com",
-  projectId: "mati-games-fb0c3",
-  storageBucket: "mati-games-fb0c3.firebasestorage.app",
-  messagingSenderId: "64286520014",
-  appId: "1:64286520014:web:d615a3934a57fe90fdd69f",
-  measurementId: "G-KTZSVKY1TB"
-};
-const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
-const ADMIN="matizinhogames@gmail.com";
-const $=id=>document.getElementById(id);
-let signup=false, confirmation=null, recaptcha=null, stopMessages=null, stopPeople=null, chosenPhoto="";
+import { getFirestore, doc, setDoc, getDoc, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js";
+const firebaseConfig={apiKey:"AIzaSyCtGaMN8e7JCq_GaguIxR3UH_TXZW1wG6s",authDomain:"mati-games-fb0c3.firebaseapp.com",projectId:"mati-games-fb0c3",storageBucket:"mati-games-fb0c3.firebasestorage.app",messagingSenderId:"64286520014",appId:"1:64286520014:web:d615a3934a57fe90fdd69f",measurementId:"G-KTZSVKY1TB"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app),ADMIN="matizinhogames@gmail.com";
+const $=id=>document.getElementById(id);let signup=false,confirmation=null,recaptcha=null,stopMessages=null,stopPeople=null,stopFeed=null,chosenPhoto="";
 function status(id,msg,error=false){$(id).textContent=msg;$(id).className="status "+(error?"err":"ok")}
-function showAuth(){ $("authPanel").classList.remove("hidden");$("appPanel").classList.add("hidden"); }
+function friendly(e){const c=e?.code||"";if(c.includes("invalid-credential"))return"E-mail ou senha incorretos.";if(c.includes("email-already-in-use"))return"Este e-mail já está cadastrado.";if(c.includes("weak-password"))return"A senha precisa ter pelo menos 6 caracteres.";if(c.includes("permission-denied"))return"Permissão negada pelo Firebase. Precisamos conferir as regras de segurança.";if(c.includes("storage/unauthorized"))return"Sem permissão para enviar arquivos. Precisamos configurar as regras do Firebase Storage.";if(c.includes("storage/quota-exceeded"))return"O armazenamento do Firebase atingiu a cota disponível.";return e?.message||"Não foi possível concluir. Confira os dados e tente novamente."}
 $("showLogin").onclick=()=>{signup=false;$("newName").classList.add("hidden");$("emailAction").textContent="Entrar";status("authStatus","Entre com seu e-mail e senha.");};
 $("showSignup").onclick=()=>{signup=true;$("newName").classList.remove("hidden");$("emailAction").textContent="Criar conta";status("authStatus","Preencha seus dados para criar uma conta.");};
 $("emailAction").onclick=async()=>{try{const email=$("email").value.trim(),pass=$("password").value;if(!email||pass.length<6)throw Error("Informe um e-mail e uma senha com pelo menos 6 caracteres.");if(signup){const cred=await createUserWithEmailAndPassword(auth,email,pass);await setDoc(doc(db,"users",cred.user.uid),{uid:cred.user.uid,email:cred.user.email,username:$("newName").value.trim()||"Jogador",favoriteGame:"Roblox",avatar:"",createdAt:serverTimestamp()});}else await signInWithEmailAndPassword(auth,email,pass);}catch(e){status("authStatus",friendly(e),true)}};
-$("resetPass").onclick=async()=>{try{await sendPasswordResetEmail(auth,$("email").value.trim());status("authStatus","Se o e-mail estiver cadastrado, você receberá as instruções para redefinir a senha.");}catch(e){status("authStatus",friendly(e),true)}};
-function friendly(e){const c=e?.code||"";if(c.includes("auth/invalid-credential"))return"E-mail ou senha incorretos.";if(c.includes("auth/email-already-in-use"))return"Este e-mail já está cadastrado.";if(c.includes("auth/weak-password"))return"A senha precisa ter pelo menos 6 caracteres.";if(c.includes("permission-denied"))return"Permissão negada. Confira as regras do Firestore no guia.";return e?.message||"Não foi possível concluir. Confira os dados e tente novamente."}
-$("sendSms").onclick=async()=>{try{const phone=$("phone").value.trim();if(!phone.startsWith("+"))throw Error("Digite o telefone com código do país, por exemplo +55.");if(!recaptcha)recaptcha=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});confirmation=await signInWithPhoneNumber(auth,phone,recaptcha);$("smsBox").classList.remove("hidden");status("authStatus","Código enviado por SMS. Confira seu telefone.");}catch(e){status("authStatus",friendly(e),true);if(recaptcha){try{await recaptcha.render()}catch{}}}};
-$("verifySms").onclick=async()=>{try{const cred=await confirmation.confirm($("smsCode").value.trim());const ref=doc(db,"users",cred.user.uid),snap=await getDoc(ref);if(!snap.exists())await setDoc(ref,{uid:cred.user.uid,email:cred.user.email||"",username:"Jogador",favoriteGame:"Roblox",avatar:"",createdAt:serverTimestamp()});}catch(e){status("authStatus",friendly(e),true)}};
+$("resetPass").onclick=async()=>{try{const email=$("email").value.trim();if(!email)throw Error("Digite seu e-mail primeiro.");await sendPasswordResetEmail(auth,email);status("authStatus","Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha.");}catch(e){status("authStatus",friendly(e),true)}};
+$("sendSms").onclick=async()=>{try{const phone=$("phone").value.trim();if(!phone.startsWith("+"))throw Error("Digite o telefone com código do país, por exemplo +55.");if(!recaptcha)recaptcha=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});confirmation=await signInWithPhoneNumber(auth,phone,recaptcha);$("smsBox").classList.remove("hidden");status("authStatus","Código enviado por SMS. Confira seu telefone.");}catch(e){status("authStatus",friendly(e),true)}};
+$("verifySms").onclick=async()=>{try{if(!confirmation)throw Error("Peça um código por SMS primeiro.");const cred=await confirmation.confirm($("smsCode").value.trim());const r=doc(db,"users",cred.user.uid),s=await getDoc(r);if(!s.exists())await setDoc(r,{uid:cred.user.uid,email:cred.user.email||"",username:"Jogador",favoriteGame:"Roblox",avatar:"",createdAt:serverTimestamp()});}catch(e){status("authStatus",friendly(e),true)}};
 $("logout").onclick=()=>signOut(auth);
-onAuthStateChanged(auth,async user=>{if(!user){showAuth();if(stopMessages)stopMessages();if(stopPeople)stopPeople();$("headerUser").textContent="Entre para jogar com a comunidade";return;}$("authPanel").classList.add("hidden");$("appPanel").classList.remove("hidden");$("headerUser").textContent=user.email||user.phoneNumber||"Jogador";$("emailUser").textContent=user.email||user.phoneNumber||"";$("adminPanel").classList.toggle("hidden",(user.email||"").toLowerCase()!==ADMIN);let ref=doc(db,"users",user.uid),snap=await getDoc(ref);if(!snap.exists()){await setDoc(ref,{uid:user.uid,email:user.email||"",username:"Jogador",favoriteGame:"Roblox",avatar:"",createdAt:serverTimestamp()});snap=await getDoc(ref);}const p=snap.data();$("profileName").value=p.username||"Jogador";$("favorite").value=p.favoriteGame||"Roblox";chosenPhoto=p.avatar||"";paintAvatar(chosenPhoto);$("displayUser").textContent=p.username||"Jogador";startChat();startPeople();});
-function paintAvatar(src){$("avatarPreview").src=src||"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100%25' height='100%25' fill='%23253655'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-size='40' fill='white'%3E%3F%3C/text%3E%3C/svg%3E";}
-$("photo").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith("image/")){status("appStatus","Escolha um arquivo de imagem.",true);return;}const data=await new Promise((resolve,reject)=>{const im=new Image(),url=URL.createObjectURL(f);im.onload=()=>{const c=document.createElement("canvas"),scale=Math.min(1,256/Math.max(im.width,im.height));c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);resolve(c.toDataURL("image/jpeg",.62));};im.onerror=reject;im.src=url;});if(data.length>700000){status("appStatus","Essa foto ficou muito grande. Escolha outra imagem menor.",true);return;}chosenPhoto=data;paintAvatar(data);};
-$("saveProfile").onclick=async()=>{try{const u=auth.currentUser;if(!u)return;const username=$("profileName").value.trim()||"Jogador";await setDoc(doc(db,"users",u.uid),{uid:u.uid,email:u.email||"",username,favoriteGame:$("favorite").value,avatar:chosenPhoto,updatedAt:serverTimestamp()},{merge:true});$("displayUser").textContent=username;status("appStatus","Perfil salvo com sucesso!");}catch(e){status("appStatus",friendly(e),true)}};
-function startChat(){if(stopMessages)stopMessages();const q=query(collection(db,"messages"),orderBy("createdAt","desc"),limit(60));stopMessages=onSnapshot(q,s=>{const arr=[];s.forEach(d=>arr.push(d.data()));arr.reverse();$("messages").innerHTML="";for(const m of arr){const el=document.createElement("div");el.className="msg";const strong=document.createElement("strong");strong.textContent=m.username||"Jogador";const body=document.createElement("div");body.textContent=m.text||"";const small=document.createElement("small");small.textContent=m.createdAt?.toDate?m.createdAt.toDate().toLocaleString("pt-BR"):"Agora";el.append(strong,body,small);$("messages").append(el)}$("messages").scrollTop=$("messages").scrollHeight;},e=>status("appStatus",friendly(e),true));}
-$("sendMessage").onclick=async()=>{try{const text=$("chatText").value.trim(),u=auth.currentUser;if(!text||!u)return;const snap=await getDoc(doc(db,"users",u.uid));await addDoc(collection(db,"messages"),{uid:u.uid,username:snap.data()?.username||"Jogador",text,createdAt:serverTimestamp()});$("chatText").value="";}catch(e){status("appStatus",friendly(e),true)}};
+onAuthStateChanged(auth,async user=>{if(!user){$("authPanel").classList.remove("hidden");$("appPanel").classList.add("hidden");$("headerUser").textContent="Entre para jogar com a comunidade";[stopMessages,stopPeople,stopFeed].forEach(fn=>{if(fn)fn()});return;}
+$("authPanel").classList.add("hidden");$("appPanel").classList.remove("hidden");$("headerUser").textContent=user.email||user.phoneNumber||"Jogador";$("emailUser").textContent=user.email||user.phoneNumber||"";$("adminPanel").classList.toggle("hidden",(user.email||"").toLowerCase()!==ADMIN);
+const r=doc(db,"users",user.uid);let s=await getDoc(r);if(!s.exists()){await setDoc(r,{uid:user.uid,email:user.email||"",username:"Jogador",favoriteGame:"Roblox",avatar:"",createdAt:serverTimestamp()});s=await getDoc(r)}const p=s.data();$("profileName").value=p.username||"Jogador";$("favorite").value=p.favoriteGame||"Roblox";chosenPhoto=p.avatar||"";paintAvatar(chosenPhoto);$("displayUser").textContent=p.username||"Jogador";startChat();startPeople();startFeed();});
+function paintAvatar(src){$("avatarPreview").src=src||"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100%25' height='100%25' fill='%23253655'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-size='40' fill='white'%3E%3F%3C/text%3E%3C/svg%3E"}
+$("photo").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith("image/")){status("appStatus","Escolha um arquivo de imagem.",true);return;}try{const data=await new Promise((resolve,reject)=>{const im=new Image(),url=URL.createObjectURL(f);im.onload=()=>{const c=document.createElement("canvas"),scale=Math.min(1,256/Math.max(im.width,im.height));c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);resolve(c.toDataURL("image/jpeg",.62))};im.onerror=reject;im.src=url});if(data.length>700000)throw Error("A foto ficou muito grande. Escolha outra.");chosenPhoto=data;paintAvatar(data)}catch(e){status("appStatus",friendly(e),true)}};
+$("saveProfile").onclick=async()=>{try{const u=auth.currentUser;if(!u)return;const username=$("profileName").value.trim()||"Jogador";await setDoc(doc(db,"users",u.uid),{uid:u.uid,email:u.email||"",username,favoriteGame:$("favorite").value,avatar:chosenPhoto,updatedAt:serverTimestamp()},{merge:true});$("displayUser").textContent=username;status("appStatus","Perfil salvo com sucesso!")}catch(e){status("appStatus",friendly(e),true)}};
+function startChat(){if(stopMessages)stopMessages();stopMessages=onSnapshot(query(collection(db,"messages"),orderBy("createdAt","desc"),limit(60)),s=>{const a=[];s.forEach(d=>a.push(d.data()));a.reverse();$("messages").innerHTML="";for(const m of a){const el=document.createElement("div");el.className="msg";const n=document.createElement("strong");n.textContent=m.username||"Jogador";const b=document.createElement("div");b.textContent=m.text||"";const t=document.createElement("small");t.textContent=m.createdAt?.toDate?m.createdAt.toDate().toLocaleString("pt-BR"):"Agora";el.append(n,b,t);$("messages").append(el)}$("messages").scrollTop=$("messages").scrollHeight},e=>status("appStatus",friendly(e),true))}
+$("sendMessage").onclick=async()=>{try{const text=$("chatText").value.trim(),u=auth.currentUser;if(!text||!u)return;const s=await getDoc(doc(db,"users",u.uid));await addDoc(collection(db,"messages"),{uid:u.uid,username:s.data()?.username||"Jogador",text,createdAt:serverTimestamp()});$("chatText").value=""}catch(e){status("appStatus",friendly(e),true)}};
 $("chatText").addEventListener("keydown",e=>{if(e.key==="Enter")$("sendMessage").click()});
-function startPeople(){if(stopPeople)stopPeople();stopPeople=onSnapshot(query(collection(db,"users"),limit(50)),s=>{$("people").innerHTML="";s.forEach(d=>{const p=d.data(),el=document.createElement("div");el.className="userline";el.style.margin="9px 0";const img=document.createElement("img");img.className="avatar";img.style.width="42px";img.style.height="42px";img.src=p.avatar||"";const span=document.createElement("span");span.textContent=(p.username||"Jogador")+" • "+(p.favoriteGame||"");el.append(img,span);$("people").append(el)});},e=>status("appStatus",friendly(e),true));}
-$("voiceCall").onclick=()=>alert("As chamadas de voz ainda não estão conectadas.");
-$("videoCall").onclick=()=>alert("As chamadas de vídeo ainda não estão conectadas.");
+function startPeople(){if(stopPeople)stopPeople();stopPeople=onSnapshot(query(collection(db,"users"),limit(50)),s=>{$("people").innerHTML="";s.forEach(d=>{const p=d.data(),el=document.createElement("div");el.className="userline";el.style.margin="9px 0";const im=document.createElement("img");im.className="avatar";im.style.width="42px";im.style.height="42px";im.src=p.avatar||"";const sp=document.createElement("span");sp.textContent=(p.username||"Jogador")+" • "+(p.favoriteGame||"");el.append(im,sp);$("people").append(el)})},e=>status("appStatus",friendly(e),true))}
+$("publishVideo").onclick=async()=>{const file=$("videoFile").files?.[0],u=auth.currentUser;if(!u)return;if(!file){status("feedStatus","Escolha um vídeo antes de publicar.",true);return}if(!file.type.startsWith("video/")){status("feedStatus","O arquivo escolhido não parece ser um vídeo.",true);return}if(file.size>50*1024*1024){status("feedStatus","O vídeo ultrapassa o limite de 50 MB.",true);return}
+$("publishVideo").disabled=true;$("uploadProgress").classList.remove("hidden");$("uploadBar").style.width="0%";
+try{status("feedStatus","Enviando vídeo...");const profile=await getDoc(doc(db,"users",u.uid)),username=profile.data()?.username||"Jogador",id=crypto.randomUUID(),path=`videos/${u.uid}/${id}_${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`,task=uploadBytesResumable(ref(storage,path),file,{contentType:file.type});
+await new Promise((resolve,reject)=>task.on("state_changed",snap=>{$("uploadBar").style.width=(snap.bytesTransferred/snap.totalBytes*100)+"%"},reject,resolve));
+const url=await getDownloadURL(task.snapshot.ref);await addDoc(collection(db,"videos"),{uid:u.uid,username,caption:$("videoCaption").value.trim(),videoUrl:url,storagePath:path,createdAt:serverTimestamp()});$("videoCaption").value="";$("videoFile").value="";status("feedStatus","Vídeo publicado!");
+}catch(e){status("feedStatus",friendly(e),true)}finally{$("publishVideo").disabled=false}};
+function startFeed(){if(stopFeed)stopFeed();stopFeed=onSnapshot(query(collection(db,"videos"),orderBy("createdAt","desc"),limit(30)),s=>{$("feed").innerHTML="";if(s.empty){$("feed").innerHTML='<p class="muted">Ainda não há vídeos. Seja o primeiro a publicar!</p>';return}s.forEach(d=>{const v=d.data(),card=document.createElement("article");card.className="post";const head=document.createElement("div");head.className="post-head";const name=document.createElement("strong");name.textContent=v.username||"Jogador";head.append(name);const cap=document.createElement("p");cap.textContent=v.caption||"";const video=document.createElement("video");video.controls=true;video.preload="metadata";video.playsInline=true;video.src=v.videoUrl;const date=document.createElement("small");date.textContent=v.createdAt?.toDate?v.createdAt.toDate().toLocaleString("pt-BR"):"Publicado agora";card.append(head,cap,video,date);$("feed").append(card)})},e=>status("feedStatus",friendly(e),true))}
+$("voiceCall").onclick=()=>alert("As chamadas de voz ainda não estão conectadas.");$("videoCall").onclick=()=>alert("As chamadas de vídeo ainda não estão conectadas.");
 </script>
 </body></html>
